@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>カー専門店</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0c10;
+      --brand:#06c;
+      --brand-2:#4fd1c5;
+      --text:#e8edf2;
+      --radius:18px;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --max:1160px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0; font-family:"Noto Sans JP",sans-serif; background:var(--bg); color:var(--text)}
+    img{max-width:100%; display:block}
+    .container{max-width:var(--max); margin:0 auto; padding:0 20px}
+    .btn{display:inline-block; padding:.9rem 1.2rem; border-radius:999px; font-weight:700; background:linear-gradient(90deg,var(--brand),var(--brand-2)); color:white; box-shadow:var(--shadow)}
+
+    /* Hero Carousel */
+    .hero{position:relative; height:80vh; overflow:hidden}
+    .slides{position:absolute; inset:0}
+    .slide{position:absolute; inset:0; opacity:0; transition:opacity 1s ease-in-out; background-size:cover; background-position:center}
+    .slide.active{opacity:1}
+    .hero-overlay{position:absolute; inset:0; background:linear-gradient(to top, rgba(11,12,16,.8), rgba(11,12,16,.4));}
+    .hero-inner{position:relative; z-index:2; text-align:center; top:50%; transform:translateY(-50%);}
+    .hero h1{font-size:clamp(28px,4vw,44px); margin:0 0 20px}
+    .hero p{max-width:760px; margin:0 auto 24px}
+    .hero-cta{display:flex; justify-content:center; gap:14px; flex-wrap:wrap}
+  </style>
+</head>
+<body>
+
+  <!-- Hero with Carousel -->
+  <section class="hero">
+    <div class="slides">
+      <div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=2000&auto=format&fit=crop')"></div>
+      <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1542367597-8849ebd5be56?q=80&w=2000&auto=format&fit=crop')"></div>
+      <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1519431458145-170b2a3d8f17?q=80&w=2000&auto=format&fit=crop')"></div>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="container hero-inner">
+      <h1>愛車をいつまでも美しく</h1>
+      <p>コーティング・フィルム施工の専門店。丁寧な下地処理と厳選したケミカルで仕上げます。</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn">無料見積もり</a>
+        <a href="#service" class="btn" style="background:transparent; border:2px solid var(--brand-2); color:var(--brand-2)">サービスを見る</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // フェードイン・フェードアウトカルーセル
+    const slides = document.querySelectorAll('.slide');
+    let index = 0;
+    setInterval(()=>{
+      slides[index].classList.remove('active');
+      index = (index+1)%slides.length;
+      slides[index].classList.add('active');
+    }, 5000); // 5秒間隔
+  </script>
+</body>
+</html>
